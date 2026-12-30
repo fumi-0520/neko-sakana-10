@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8ed8ea">
+<title>ねことさかなの10あつめ</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 共通の絵の部品 -->
+<svg class="defs" width="0" height="0" aria-hidden="true">
+  <symbol id="fish" viewBox="0 0 60 36">
+    <path d="M18 18 3 6c4 8 4 16 0 24z" fill="var(--fish-dark)"/>
+    <path d="M26 9c4-8 13-8 17-3z" fill="var(--fish-dark)"/>
+    <path d="M13 18C21 4 44 1 57 18 44 35 21 32 13 18z" fill="var(--fish)"/>
+    <path d="M24 9c5 5 5 13 0 18M32 7c5 6 5 16 0 22" fill="none" stroke="var(--fish-dark)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="46" cy="15" r="4" fill="#fff"/><circle cx="47" cy="15" r="2.2" fill="#23313d"/>
+  </symbol>
+  <symbol id="pad" viewBox="0 0 100 100">
+    <path d="M50 4a46 46 0 1 1-24 7l13 21 6-27z" fill="var(--pad-dark)" transform="translate(0 3)"/>
+    <path d="M50 4a46 46 0 1 1-24 7l13 21 6-27z" fill="var(--pad)"/>
+    <g fill="none" stroke="var(--pad-vein)" stroke-width="2.5" stroke-linecap="round">
+      <path d="M78 24 86 17M88 50h7M78 76l8 8M50 87v7M22 76l-8 8M12 50H6"/>
+    </g>
+  </symbol>
+  <symbol id="flower" viewBox="0 0 40 40">
+    <g fill="var(--petal)">
+      <ellipse cx="20" cy="9" rx="7" ry="9"/><ellipse cx="31" cy="17" rx="9" ry="7"/>
+      <ellipse cx="27" cy="30" rx="8" ry="8"/><ellipse cx="13" cy="30" rx="8" ry="8"/>
+      <ellipse cx="9" cy="17" rx="9" ry="7"/>
+    </g>
+    <circle cx="20" cy="20" r="6" fill="var(--core)"/>
+  </symbol>
+</svg>
+
+<main id="app">
+  <h1 class="sr-only">ねことさかなの10あつめ</h1>
+
+  <section class="scene">
+    <!-- 庭 -->
+    <svg class="garden" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <rect width="400" height="300" fill="#8ed8ea"/>
+      <path d="M0 110c60-22 130-8 190-20s140-26 210-4v214H0z" fill="#c3ecee"/>
+      <circle cx="318" cy="52" r="30" fill="#ffd84f"/>
+      <circle cx="318" cy="52" r="40" fill="none" stroke="#ffd84f" stroke-width="6" stroke-dasharray="7 14" stroke-linecap="round"/>
+      <g fill="#fff">
+        <path d="M196 60c-14 0-16-17-2-18 2-15 24-16 27-3 14-4 22 8 15 17-3 5-9 4-14 4z"/>
+        <path d="M66 96c-11 0-12-13-1-14 2-11 18-12 21-2 11-3 17 7 11 13-2 3-7 3-10 3z"/>
+      </g>
+      <!-- 木立と生け垣 -->
+      <path d="M0 210v-64c10-20 34-20 42-4 12-16 38-12 42 6 16-8 34 0 36 16 18-10 38-2 42 12 20-14 44-6 48 8 16-14 40-10 46 6 14-26 48-28 58-6 10-26 40-34 56-22 10-12 24-12 30-6v64z" fill="#3f9a5b"/>
+      <path d="M0 222v-34c18-14 38-8 44 4 14-12 38-8 44 6 22-12 48-4 56 8 26-14 52-6 60 4 20-14 48-10 56 2 24-16 52-12 62 0 24-14 52-14 78-4v56H0z" fill="#5fb553"/>
+      <g fill="#ff7f6b"><circle cx="20" cy="172" r="6"/><circle cx="60" cy="162" r="6"/><circle cx="104" cy="178" r="6"/><circle cx="352" cy="160" r="6"/><circle cx="384" cy="176" r="6"/><circle cx="312" cy="176" r="6"/></g>
+      <!-- 柵 -->
+      <g fill="#fff7e4">
+        <path d="M0 194h400v9H0zM0 222h400v9H0z"/>
+        <path id="pickets" d="M8 246v-62l9-11 9 11v62zM42 246v-62l9-11 9 11v62zM76 246v-62l9-11 9 11v62zM110 246v-62l9-11 9 11v62zM144 246v-62l9-11 9 11v62zM178 246v-62l9-11 9 11v62zM212 246v-62l9-11 9 11v62zM246 246v-62l9-11 9 11v62zM280 246v-62l9-11 9 11v62zM314 246v-62l9-11 9 11v62zM348 246v-62l9-11 9 11v62zM382 246v-62l9-11 9 11v62z"/>
+      </g>
+      <!-- 芝生 -->
+      <path d="M0 240c70-14 130 4 200-4s140-8 200 2v62H0z" fill="#86cb4c"/>
+      <path d="M0 266c90-16 160 6 240-4 60-8 110-6 160 2v36H0z" fill="#76bf42"/>
+      <g stroke="#3f8f3c" stroke-width="4" stroke-linecap="round" fill="none">
+        <path d="M70 262v-34M94 266v-26M118 260v-38M356 262v-36M334 264v-24"/>
+      </g>
+      <use href="#flower" x="54" y="206" width="32" height="32" style="--petal:#ff8fae;--core:#ffe06a"/>
+      <use href="#flower" x="81" y="222" width="26" height="26" style="--petal:#fff;--core:#ffb52e"/>
+      <use href="#flower" x="101" y="198" width="34" height="34" style="--petal:#ffcf3f;--core:#a5552a"/>
+      <use href="#flower" x="340" y="204" width="32" height="32" style="--petal:#b98be8;--core:#ffe06a"/>
+      <use href="#flower" x="321" y="222" width="26" height="26" style="--petal:#ff7f6b;--core:#fff3c4"/>
+    </svg>
+
+    <!-- 茶トラの猫 -->
+    <svg id="cat" viewBox="0 0 220 220" role="img" aria-label="庭にすわる茶トラの猫">
+      <ellipse cx="112" cy="208" rx="96" ry="10" fill="#4f9a35"/>
+      <g class="tail">
+        <path d="M146 192c44 6 60-28 44-54-8-14-2-28 8-30" fill="none" stroke="#f39a43" stroke-width="20" stroke-linecap="round"/>
+        <path d="M146 192c44 6 60-28 44-54-8-14-2-28 8-30" fill="none" stroke="#cf6420" stroke-width="20" stroke-dasharray="8 15" stroke-dashoffset="-22"/>
+      </g>
+      <g class="cat-body">
+        <path d="M68 208c-10-54 10-92 44-92s54 38 44 92z" fill="#f39a43"/>
+        <path d="M74 158c8-1 14 2 18 7M72 178c8-2 14 0 19 5M150 158c-8-1-14 2-18 7M152 178c-8-2-14 0-19 5" fill="none" stroke="#cf6420" stroke-width="7" stroke-linecap="round"/>
+        <path d="M112 128c18 0 24 26 22 78H90c-2-52 4-78 22-78z" fill="#fff4df"/>
+        <path d="M86 210c-6-10 0-19 11-19s15 9 13 19zM114 210c-2-10 2-19 13-19s17 9 11 19z" fill="#fffaf0" stroke="#e8c79a" stroke-width="2"/>
+        <g class="head">
+          <path d="M60 66 57 21c0-7 6-9 11-5l30 24zM164 66l3-45c0-7-6-9-11-5l-30 24z" fill="#f39a43"/>
+          <path d="m67 50-1-23 18 15zM157 50l1-23-18 15z" fill="#ff9d93"/>
+          <path d="M112 34c40 0 62 22 62 48 0 28-26 46-62 46S50 110 50 82c0-26 22-48 62-48z" fill="#f39a43"/>
+          <path d="M112 37v19M95 39l3 15M129 39l-3 15M54 76l15 4M53 92l15-1M170 76l-15 4M171 92l-15-1" fill="none" stroke="#cf6420" stroke-width="7" stroke-linecap="round"/>
+          <path d="M112 88c8-6 30-2 30 15 0 14-14 22-30 22s-30-8-30-22c0-17 22-21 30-15z" fill="#fff4df"/>
+          <circle cx="72" cy="101" r="8" fill="#ff9d7d" opacity=".75"/><circle cx="152" cy="101" r="8" fill="#ff9d7d" opacity=".75"/>
+          <g class="eyes-open">
+            <ellipse cx="87" cy="80" rx="10" ry="12" fill="#2c2430"/><ellipse cx="137" cy="80" rx="10" ry="12" fill="#2c2430"/>
+            <circle cx="90" cy="75" r="4" fill="#fff"/><circle cx="140" cy="75" r="4" fill="#fff"/>
+            <circle cx="84" cy="86" r="2" fill="#9fdc7c"/><circle cx="134" cy="86" r="2" fill="#9fdc7c"/>
+          </g>
+          <path class="eyes-happy" d="M76 84c4-12 18-12 22 0M126 84c4-12 18-12 22 0" fill="none" stroke="#2c2430" stroke-width="6" stroke-linecap="round"/>
+          <path class="mouth-open" d="M101 106c6 3 16 3 22 0 0 18-22 18-22 0z" fill="#c8413f"/>
+          <path d="M105 93h14c0 5-4 8-7 9-3-1-7-4-7-9z" fill="#ef6f78"/>
+          <path d="M112 101c0 9-13 9-15 3M112 101c0 9 13 9 15 3" fill="none" stroke="#6b3524" stroke-width="3" stroke-linecap="round"/>
+          <path d="M76 104 46 99M76 111l-28 4M148 104l30-5M148 111l28 4" stroke="#fffaf0" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <path d="M80 122c18 12 46 12 64 0l3 9c-20 14-50 14-70 0z" fill="#2f7fc1"/>
+        <circle cx="112" cy="139" r="8" fill="#ffd13d" stroke="#b9831b" stroke-width="2"/><path d="M112 140v5" stroke="#8a5d0e" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+      <!-- 魚を入れるバケツ -->
+      <g id="bucket">
+        <g class="catch" style="--fish:#ff7a5c;--fish-dark:#cf4630"><use href="#fish" x="-60" y="-18" width="52" height="31" transform="translate(28 168) rotate(74)"/></g>
+        <g class="catch" style="--fish:#ffc93c;--fish-dark:#dd8d17"><use href="#fish" x="-60" y="-18" width="52" height="31" transform="translate(47 170) rotate(100)"/></g>
+        <g class="catch" style="--fish:#6fc3f0;--fish-dark:#2e7fb8"><use href="#fish" x="-60" y="-18" width="52" height="31" transform="translate(17 172) rotate(52)"/></g>
+        <path d="M6 156h60l-7 50c-1 6-45 6-46 0z" fill="#e4504a"/>
+        <path d="M10 180h52l-2 12H12z" fill="#ffd9c9"/>
+        <rect x="2" y="150" width="68" height="11" rx="5.5" fill="#b93631"/>
+      </g>
+    </svg>
+
+    <div class="counter">
+      <svg viewBox="0 0 60 36" aria-hidden="true" style="--fish:#ff7a5c;--fish-dark:#cf4630"><use href="#fish"/></svg>
+      <span class="counter-label">集めた数</span>
+      <span class="counter-num"><b id="count">0</b><small>／<span id="goal"></span>匹</small></span>
+      <span class="counter-label">点数</span>
+      <span class="counter-num score"><b id="score">0</b><small>点</small></span>
+    </div>
+    <p id="bubble" aria-live="polite"></p>
+  </section>
+
+  <section class="play">
+    <div id="readout">
+      <span class="readout-label">合計</span>
+      <span id="expr"></span>
+      <span id="rest"></span>
+    </div>
+
+    <div id="pond">
+      <svg class="rim" viewBox="0 0 400 400" aria-hidden="true">
+        <rect x="11" y="13" width="378" height="378" rx="52" fill="#1b6f92" stroke="#4d8d34" stroke-width="20"/>
+        <rect x="10" y="10" width="380" height="380" rx="52" fill="#2b9cc4"/>
+        <g fill="none" stroke="#7fd0e6" stroke-width="3" stroke-linecap="round" opacity=".7">
+          <path d="M92 38c14-6 26 6 40 0M250 200c12-5 20 5 32 0M118 292c12-5 20 5 32 0M286 362c14-6 26 6 40 0M58 118c4 10-4 18 0 28M342 236c4 10-4 18 0 28"/>
+        </g>
+        <g fill="none" stroke-linecap="round" stroke-width="17">
+          <rect x="10" y="10" width="380" height="380" rx="52" stroke="#efe2c8" stroke-dasharray="9 41 15 43 5 39"/>
+          <rect x="10" y="10" width="380" height="380" rx="52" stroke="#cbb8a0" stroke-dasharray="7 43 5 53 9 35" stroke-dashoffset="-27"/>
+        </g>
+      </svg>
+      <div id="board" role="group">
+        <svg id="trail" aria-hidden="true"><polyline points=""/></svg>
+      </div>
+    </div>
+
+    <div id="result" role="dialog" aria-labelledby="result-title" hidden>
+      <div class="card">
+        <h2 id="result-title"></h2>
+        <p id="result-text"></p>
+        <p class="result-score"><b id="result-score"></b>点</p>
+        <dl>
+          <div><dt>成功した手数</dt><dd><b id="result-moves"></b>手</dd></div>
+          <div><dt>集めた数</dt><dd><b id="result-count"></b>匹</dd></div>
+        </dl>
+        <button id="again" type="button">もう一度</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="fx" aria-hidden="true"></div>
+</main>
+
+<noscript>このゲームで遊ぶには JavaScript を有効にしてください。</noscript>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
