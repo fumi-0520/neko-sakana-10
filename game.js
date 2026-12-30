@@ -12,7 +12,7 @@ const THEME = {
   clearTitle: '庭の池は大漁！',
   clearText: '茶トラの猫は、おなかいっぱい。',
 };
-const GOAL = 20;
+const GOAL = 30;
 const ANSWERS = 6; // 盤面に残す答えの数の目安（多いほど見つけやすい）
 const GLOW_MS = 380;
 const FLY_MS = 650;
