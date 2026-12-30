@@ -41,18 +41,17 @@ const cells = Array.from({ length: SIZE * SIZE }, (_, i) => {
 });
 
 // ===== 状態 =====
-const firstBoard = createBoard(ANSWERS);
 let board, path, count, shown, score, moves, locked;
 let pointer = null; // なぞっている指・マウス { id, x, y, rects }
 let timers = [];
 
 const later = (fn, ms) => timers.push(setTimeout(fn, ms));
 
-function reset() {
+function reset(firstRow) {
   timers.forEach(clearTimeout);
   timers = [];
   fx.replaceChildren();
-  board = firstBoard.slice();
+  board = createBoard(ANSWERS, firstRow);
   path = [];
   count = shown = score = moves = 0;
   locked = false;
@@ -256,9 +255,9 @@ function showResult() {
   $('again').focus({ preventScroll: true });
 }
 
-$('again').addEventListener('click', reset);
+$('again').addEventListener('click', () => reset([])); // 全部の数字を新しくする
 $('goal').textContent = GOAL;
 $('result-title').textContent = THEME.clearTitle;
 $('result-text').textContent = THEME.clearText;
 cat.setAttribute('aria-label', `${THEME.stage}で${THEME.item}を集める${THEME.hero}`);
-reset();
+reset(FIRST_ROW);

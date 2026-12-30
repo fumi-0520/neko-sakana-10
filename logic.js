@@ -50,10 +50,12 @@ function pickBoard(make, answers) {
   return best;
 }
 
-// 上段は決まった数字なので、5・3・2 で必ず10ができる
-function createBoard(answers, rng = Math.random) {
+// firstRow は上段の左から並べる決まった数字。残りは毎回ちがう数字になる
+function createBoard(answers, firstRow, rng = Math.random) {
   return pickBoard(() =>
-    Array.from({ length: SIZE * SIZE }, (_, i) => FIRST_ROW[i] ?? randomDigit(rng)), answers);
+    Array.from({ length: SIZE * SIZE }, (_, i) => firstRow[i] ?? randomDigit(rng)), answers)
+    // 運悪く10ができなければ、5・3・2 で必ず10ができる上段を使う
+    ?? createBoard(answers, FIRST_ROW, rng);
 }
 
 // 10を作った道 cells を新しい数字で埋めた盤面を返す。必ず次の10も作れる
