@@ -75,7 +75,12 @@
     <!-- 茶トラの猫 -->
     <svg id="cat" viewBox="0 0 220 220" role="img" aria-label="庭にすわる茶トラの猫">
       <ellipse cx="104" cy="208" rx="100" ry="10" fill="#4f9a35"/>
-      <image class="cat-body" href="cat.webp" x="68" y="2" width="112" height="209"/>
+      <!-- cat-sprites.webp：1コマ208×212。上からふだん・ジャンプ・しょんぼり・手をふる -->
+      <g class="cat-body">
+        <svg x="14" y="2" width="208" height="212" viewBox="0 0 208 212" overflow="hidden">
+          <image class="cat-frames" href="cat-sprites.webp" width="1040" height="848"/>
+        </svg>
+      </g>
       <!-- 魚を入れるバケツ -->
       <g id="bucket">
         <g class="catch" style="--fish:#ff7a5c;--fish-dark:#cf4630"><use href="#fish" x="-60" y="-18" width="52" height="31" transform="translate(28 168) rotate(74)"/></g>

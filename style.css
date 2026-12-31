@@ -39,12 +39,37 @@ body {
   overflow: visible;
 }
 .cat-body { transform-origin: 124px 208px; }
-.happy .cat-body { animation: hop .5s ease-out 2; }
+.cat-frames { animation: idle 4.2s step-end infinite; }
+.happy .cat-frames { animation: jump .9s step-end, idle 4.2s step-end .9s infinite; }
+.sad .cat-frames { animation: sad 2s step-end, idle 4.2s step-end 2s infinite; }
+.wave .cat-frames { animation: wave 1.6s step-end infinite; }
 .puzzled .cat-body { animation: tilt .7s ease-in-out; }
 .catch { transform: translateY(44px); opacity: 0; transition: transform .3s, opacity .1s; }
 .catch.in { transform: none; opacity: 1; }
 
-@keyframes hop { 40% { transform: translateY(-13px); } }
+/* translate(-208px × 列, -212px × 段) でコマを選ぶ */
+@keyframes idle { 0%, 97% { transform: none; } 93% { transform: translate(-208px, 0); } }
+@keyframes jump {
+  0% { transform: translate(0, -212px); }
+  16% { transform: translate(-208px, -212px); }
+  32% { transform: translate(-416px, -212px); }
+  56% { transform: translate(-624px, -212px); }
+  74%, 100% { transform: translate(-832px, -212px); }
+}
+@keyframes sad {
+  0% { transform: translate(0, -424px); }
+  9% { transform: translate(-208px, -424px); }
+  20% { transform: translate(-416px, -424px); }
+  45% { transform: translate(-624px, -424px); }
+  75% { transform: translate(-832px, -424px); }
+  90%, 100% { transform: translate(0, -424px); }
+}
+@keyframes wave {
+  0% { transform: translate(0, -636px); }
+  15%, 45%, 75% { transform: translate(-208px, -636px); }
+  30%, 60% { transform: translate(-416px, -636px); }
+  90%, 100% { transform: translate(0, -636px); }
+}
 @keyframes tilt { 40%, 60% { transform: rotate(-5deg); } }
 
 .counter {

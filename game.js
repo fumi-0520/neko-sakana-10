@@ -12,6 +12,7 @@ const THEME = {
   clearTitle: '庭の池は大漁！',
   clearText: '茶トラの猫は、おなかいっぱい。',
 };
+const MOODS = ['happy', 'puzzled', 'sad', 'wave']; // 猫の動き（style.css）
 const GOAL = 30;
 const ANSWERS = 6; // 盤面に残す答えの数の目安（多いほど見つけやすい）
 const GLOW_MS = 380;
@@ -57,7 +58,7 @@ function reset(firstRow) {
   locked = false;
   pointer = null;
   cells.forEach(c => c.classList.remove('glow', 'fresh'));
-  cat.classList.remove('happy', 'puzzled');
+  cat.classList.remove(...MOODS);
   $('result').hidden = true;
   $('bubble').textContent = THEME.start;
   drawBoard();
@@ -92,7 +93,7 @@ function drawPath() {
 }
 
 function setMood(mood) {
-  cat.classList.remove('happy', 'puzzled');
+  cat.classList.remove(...MOODS);
   void cat.getBoundingClientRect(); // 同じ動きを続けて再生できるようにする
   cat.classList.add(mood);
 }
@@ -170,7 +171,7 @@ function finish() {
   if (sum !== TARGET) {
     if (chosen.length > 1) {
       $('bubble').textContent = sum < TARGET ? THEME.short(TARGET - sum) : THEME.over(sum - TARGET);
-      setMood('puzzled');
+      setMood(sum < TARGET ? 'puzzled' : 'sad');
     }
     return;
   }
@@ -246,7 +247,7 @@ function flyFish(cell, order) {
 }
 
 function showResult() {
-  setMood('happy');
+  setMood('wave');
   $('bubble').textContent = 'ごちそうさま\nだニャ！';
   $('result-score').textContent = score;
   $('result-moves').textContent = moves;
