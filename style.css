@@ -38,21 +38,14 @@ body {
   height: min(94%, calc(var(--w) * .56)); aspect-ratio: 1;
   overflow: visible;
 }
-.tail { transform-origin: 146px 192px; animation: sway 2.6s ease-in-out infinite alternate; }
-.head { transform-origin: 112px 122px; }
-.eyes-open { transform-origin: 112px 80px; animation: blink 4.2s infinite; }
-.eyes-happy, .mouth-open { visibility: hidden; }
-.happy .eyes-open { visibility: hidden; }
-.happy .eyes-happy, .happy .mouth-open { visibility: visible; }
+.cat-body { transform-origin: 124px 208px; }
 .happy .cat-body { animation: hop .5s ease-out 2; }
-.puzzled .head { animation: tilt .7s ease-in-out; }
+.puzzled .cat-body { animation: tilt .7s ease-in-out; }
 .catch { transform: translateY(44px); opacity: 0; transition: transform .3s, opacity .1s; }
 .catch.in { transform: none; opacity: 1; }
 
-@keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(6deg); } }
-@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
 @keyframes hop { 40% { transform: translateY(-13px); } }
-@keyframes tilt { 40%, 60% { transform: rotate(-9deg); } }
+@keyframes tilt { 40%, 60% { transform: rotate(-5deg); } }
 
 .counter {
   position: absolute; left: 10px; top: calc(10px + env(safe-area-inset-top));
